@@ -1,0 +1,15 @@
+{
+  "name": "nebula-launcher",
+  "version": "1.0.0",
+  "description": "Nebula - elegancki game launcher w stylistyce fioletowo-czarnej, wykrywa i uruchamia gry.",
+  "main": "src/main/main.js",
+  "author": "",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0"
+  }
+}

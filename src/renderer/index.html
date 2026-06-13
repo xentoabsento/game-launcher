@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <title>Nebula Launcher</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Pasek tytułowy (własny, bo okno jest bezramkowe) -->
+  <header class="titlebar">
+    <div class="titlebar__brand">
+      <div class="logo-orb"></div>
+      <span class="brand-name">NEBULA</span>
+      <span class="brand-sub">launcher</span>
+    </div>
+    <div class="titlebar__spacer"></div>
+    <div class="window-controls">
+      <button id="min-btn" class="win-btn" title="Minimalizuj" aria-label="Minimalizuj">&#x2013;</button>
+      <button id="max-btn" class="win-btn" title="Maksymalizuj" aria-label="Maksymalizuj">&#x25A1;</button>
+      <button id="close-btn" class="win-btn win-btn--close" title="Zamknij" aria-label="Zamknij">&#x2715;</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Panel boczny -->
+    <aside class="sidebar">
+      <button id="scan-btn" class="btn btn--primary">
+        <span class="btn__icon">&#x21BB;</span>
+        <span>Skanuj gry</span>
+      </button>
+
+      <nav class="nav">
+        <button class="nav__item is-active" data-filter="all">
+          <span class="nav__dot"></span> Wszystkie gry
+          <span class="nav__count" id="count-all">0</span>
+        </button>
+        <button class="nav__item" data-filter="favorites">
+          <span class="nav__dot nav__dot--fav"></span> Ulubione
+          <span class="nav__count" id="count-fav">0</span>
+        </button>
+        <button class="nav__item" data-filter="hidden">
+          <span class="nav__dot nav__dot--hidden"></span> Ukryte
+          <span class="nav__count" id="count-hidden">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar__section">
+        <div class="sidebar__title">
+          <span>Własne ścieżki</span>
+          <button id="add-path-btn" class="icon-btn" title="Dodaj folder">+</button>
+        </div>
+        <ul id="paths-list" class="paths-list"></ul>
+      </div>
+
+      <div class="sidebar__footer">
+        <div id="default-locations" class="default-locations"></div>
+      </div>
+    </aside>
+
+    <!-- Główna zawartość -->
+    <main class="content">
+      <div class="content__topbar">
+        <div class="search">
+          <span class="search__icon">&#x1F50D;</span>
+          <input id="search-input" type="text" placeholder="Szukaj gry..." autocomplete="off" />
+        </div>
+        <div class="content__meta">
+          <span id="library-title">Biblioteka</span>
+          <span id="library-stats" class="muted"></span>
+        </div>
+      </div>
+
+      <div id="grid" class="grid"></div>
+
+      <!-- Stan: skanowanie -->
+      <div id="loading" class="state hidden">
+        <div class="spinner"></div>
+        <p>Przeszukuję dyski w poszukiwaniu gier...</p>
+      </div>
+
+      <!-- Stan: brak gier -->
+      <div id="empty" class="state hidden">
+        <div class="empty-orb"></div>
+        <h2>Brak wykrytych gier</h2>
+        <p>Kliknij <strong>Skanuj gry</strong>, aby przeszukać popularne lokalizacje,<br/>lub dodaj własną ścieżkę z folderem gier.</p>
+        <button id="empty-scan-btn" class="btn btn--primary">Skanuj teraz</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Powiadomienia (toast) -->
+  <div id="toast" class="toast"></div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

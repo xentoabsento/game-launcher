@@ -1,0 +1,5 @@
+node_modules/
+dist/
+*.log
+_nodecheck.txt
+.DS_Store
